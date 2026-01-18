@@ -163,6 +163,6 @@ class Env():
         plt.suptitle('Explored ratio: {:.4g}  Travel distance: {:.4g}'.format(self.explored_rate, travel_dist))
         plt.tight_layout()
         plt.savefig('{}/{}_{}_samples.png'.format(path, n, step, dpi=150))
-        plt.show()
+        # plt.show()
         frame = '{}/{}_{}_samples.png'.format(path, n, step)
         self.frame_files.append(frame)

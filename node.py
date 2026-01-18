@@ -12,7 +12,7 @@ class Node():
         if self.utility == 0:
             self.zero_utility_node = True
         else:
-            self.utiliy = 1
+            self.utility = 1
             self.zero_utility_node = False
 
     def initialize_observable_frontiers(self, frontiers, robot_belief):
@@ -38,7 +38,7 @@ class Node():
         return len(self.observable_frontiers)
 
     def update_observable_frontiers(self, observed_frontiers, new_frontiers, robot_belief):
-        if observed_frontiers != []:
+        if len(observed_frontiers) > 0:
             observed_index = []
             for i, point in enumerate(self.observable_frontiers):
                 if point[0] + point[1] * 1j in observed_frontiers[:, 0] + observed_frontiers[:, 1] * 1j:
@@ -46,7 +46,7 @@ class Node():
             for index in reversed(observed_index):
                 self.observable_frontiers.pop(index)
 
-        if new_frontiers != []:
+        if len(new_frontiers) > 0:
             dist_list = np.linalg.norm(new_frontiers - self.coords, axis=-1)
             new_frontiers_in_range = new_frontiers[dist_list < self.sensor_range - 10]
             for point in new_frontiers_in_range:
