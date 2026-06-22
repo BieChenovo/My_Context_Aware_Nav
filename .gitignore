@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 运行产物
+outputs/runs/
+outputs/gifs/
+outputs/figures/
+outputs/trajectory/
+outputs/length/
+outputs/backup/
+debug_*.png
+
+# IDE
+.idea/
+.vscode/
